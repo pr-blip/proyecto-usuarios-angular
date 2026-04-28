@@ -8,9 +8,9 @@ export const AppDataSource = new DataSource({
   host: "localhost",
   port: 3306,
   username: "root",
-  password: "Utn123**", // ajusta
+  password: "Lun@0385R0j#", // ajusta
   database: "miappdb", // crea esta DB
   synchronize: false, // solo desarrollo
-  logging: false,
+  logging: true,
   entities: [Usuario, Categorias],
 });
