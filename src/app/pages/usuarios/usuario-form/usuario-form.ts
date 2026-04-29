@@ -24,13 +24,8 @@ export class UsuarioForm {
   public hidePassword = true; // Control para mostrar/ocultar contraseña
 
   public form = this.fb.group({
-    id: [{ value: this.data.usuario?.id || '', disabled: true }],
+    id: [{ value: this.data.usuario?.id || null, disabled: true }],
     
-    nombre: [
-      this.data.usuario?.nombre || '',
-      [Validators.required, Validators.minLength(3)],
-    ],
-
     username: [
       this.data.usuario?.username || '',
       [Validators.required, Validators.email],
@@ -71,6 +66,11 @@ export class UsuarioForm {
         delete usuarioData.password;
       }
 
+      if (this.data.isModificar && !usuarioData.id) {
+        console.log("ID invalido: ", usuarioData.id);
+        return;
+        
+      }
       console.log('Enviando usuario:', usuarioData);
       this.dialogRef.close(usuarioData);
     }

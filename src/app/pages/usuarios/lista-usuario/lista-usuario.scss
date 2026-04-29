@@ -1,4 +1,11 @@
 /* Estenedor principal con sombra Material */
+/* 1. Contenedor del botón de acción */
+.action-container {
+  margin-bottom: 10px; // Espacio con respecto al buscador
+  display: flex;
+  justify-content: flex-start;
+}
+
 .mat-elevation-z8 {
   margin-top: 20px;
   border-radius: 8px;

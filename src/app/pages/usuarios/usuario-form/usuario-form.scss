@@ -1,0 +1,82 @@
+/* Contenedor del formulario */
+.usuario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Espacio entre cada campo */
+  padding: 10px 0;
+}
+
+/* Título del Diálogo */
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #3f51b5; /* Azul Material */
+  color: white;
+  margin: 0 -24px 20px -24px; /* Extender al borde del diálogo */
+  padding: 16px 24px;
+  
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  
+  span {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Campos de ancho completo */
+.full-width {
+  width: 100%;
+}
+
+/* Sección del Slide Toggle (Usuario Activo) */
+.status-toggle {
+  margin: 15px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  border: 1px solid #e0e0e0;
+
+  mat-slide-toggle {
+    font-weight: 500;
+    color: #555;
+  }
+}
+
+/* Contenido del diálogo */
+.dialog-content {
+  max-height: 70vh; /* Evita que el modal sea más grande que la pantalla */
+  overflow-y: auto;
+}
+
+/* Botones de acción al final */
+mat-dialog-actions {
+  padding: 16px 0;
+  border-top: 1px solid #eee;
+  
+  button {
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0 20px;
+    
+    mat-icon {
+      margin-right: 4px;
+    }
+  }
+}
+
+/* Estilo para los iconos dentro de los inputs */
+mat-icon[matSuffix] {
+  color: #757575;
+}
+
+/* Personalización del error */
+mat-error {
+  font-size: 11px;
+}

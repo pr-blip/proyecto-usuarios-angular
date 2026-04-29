@@ -1,7 +1,10 @@
-<button mat-button color="primary" (click)="createModificaUsuario(null, false)">
-  <mat-icon>person_add</mat-icon>
-  Crear Usuario
-</button>
+<!-- 1. Botón Superior (Correcto: 2 argumentos) -->
+<div>
+  <button mat-button color="primary" (click)="createModificaUsuario(null, false)">
+    <mat-icon>person_add</mat-icon>
+    Crear Usuario
+  </button>
+</div>
 
 <mat-form-field appearance="outline" class="full-width">
   <mat-label>Filtro de Usuarios</mat-label>
@@ -12,21 +15,19 @@
 <div class="mat-elevation-z8">
   <table mat-table [dataSource]="dataSource" matSort #table>
     
+    <!-- Columna ID -->
     <ng-container matColumnDef="id">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
       <td mat-cell *matCellDef="let row">{{ row.id }}</td>
     </ng-container>
 
-    <ng-container matColumnDef="nombre">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
-      <td mat-cell *matCellDef="let row">{{ row.nombre }}</td>
-    </ng-container>
-
+    <!-- Columna Usuario -->
     <ng-container matColumnDef="username">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Usuario / Email</th>
       <td mat-cell *matCellDef="let row">{{ row.username }}</td>
     </ng-container>
 
+    <!-- Columna Rol -->
     <ng-container matColumnDef="role">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Rol</th>
       <td mat-cell *matCellDef="let row">
@@ -34,18 +35,26 @@
       </td>
     </ng-container>
 
+    <!-- Columna Acciones (Aquí está el ajuste para la línea 52) -->
     <ng-container matColumnDef="acciones">
       <th mat-header-cell *matHeaderCellDef>Acciones</th>
       <td mat-cell *matCellDef="let row">
+        
+        <!-- EDITAR (Argumentos: row, true) -->
         <button mat-icon-button color="primary" (click)="createModificaUsuario(row, true)" title="Editar">
           <mat-icon>edit</mat-icon>
         </button>
+        
+        <!-- ELIMINAR (Argumento: row) -->
         <button mat-icon-button color="warn" (click)="eliminarUsuario(row)" title="Eliminar">
           <mat-icon>delete</mat-icon>
         </button>
+        
+        <!-- DETALLE - LÍNEA 52 (Argumentos: row, false) -->
         <button mat-icon-button color="accent" (click)="createModificaUsuario(row, false)" title="Detalle">
           <mat-icon>visibility</mat-icon>
         </button>
+
       </td>
     </ng-container>
 

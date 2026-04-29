@@ -24,7 +24,7 @@ export class ListaUsuario implements OnInit, AfterViewInit {
   private toastr = inject(ToastrService);
 
   // Columnas a mostrar (ajustadas a tu DB: id, nombre, username, role)
-  displayedColumns: string[] = ['id', 'nombre', 'username', 'role', 'acciones'];
+  displayedColumns: string[] = ['id', 'username', 'role', 'acciones'];
   
   // Fuente de datos para la tabla
   dataSource = new MatTableDataSource<UserModel>([]);
@@ -110,19 +110,24 @@ export class ListaUsuario implements OnInit, AfterViewInit {
     });
   }
 
-  // Eliminar Usuario
-  eliminarUsuario(user: UserModel): void {
-    if (confirm(`¿Estás seguro de eliminar al usuario "${user.nombre}"?`)) {
-      this.usuarioService.eliminarUsuario(user.id!).subscribe({
+  // Eliminar Usuario (Actualizado para recibir el objeto completo)
+  eliminarUsuario(usuario: UserModel): void {
+    const confirmacion = confirm(
+    `¿Estás seguro de eliminar al usuario "${usuario.username}"?`
+    );
+
+    if (confirmacion) {
+      this.usuarioService.eliminarUsuario(usuario.id!).subscribe({
         next: () => {
-          this.toastr.success('Usuario eliminado correctamente', 'Éxito');
+          this.toastr.success('Usuario eliminado', 'Éxito');
           this.loadUsuarios();
         },
         error: (error) => {
           console.error('Error al eliminar:', error);
-          this.toastr.error('Error al eliminar el usuario', 'Error');
-        },
+          this.toastr.error('No se pudo eliminar el usuario', 'Error');
+       }
       });
     }
   }
+
 }
