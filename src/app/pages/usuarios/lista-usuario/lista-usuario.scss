@@ -1,0 +1,84 @@
+/* Estenedor principal con sombra Material */
+.mat-elevation-z8 {
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* El buscador de usuarios */
+.full-width {
+  width: 100%;
+  margin-top: 15px;
+  
+  mat-icon {
+    color: #757575;
+  }
+}
+
+/* Botón principal de Crear */
+button[mat-button] {
+  margin-bottom: 10px;
+  height: 48px;
+  font-weight: 500;
+  
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+/* Estilos de la tabla */
+table {
+  width: 100%;
+}
+
+/* Celda de encabezado */
+th.mat-mdc-header-cell {
+  background-color: #f8f9fa;
+  color: #2c3e50;
+  font-weight: 600;
+  padding: 16px !important;
+}
+
+/* Celdas de datos */
+td.mat-mdc-cell {
+  padding: 12px 16px !important;
+  vertical-align: middle;
+}
+
+/* Badge para el Rol (lo que pusiste en el HTML) */
+.badge-role {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #bbdefb;
+  display: inline-block;
+}
+
+/* Columna de Acciones: para que los 3 botones (Edit, Delete, View) no choquen */
+.mat-column-acciones {
+  width: 180px;
+  text-align: right;
+
+  button {
+    margin-left: 4px;
+  }
+}
+
+/* Estilo para cuando no hay resultados en el filtro */
+.mat-row.mat-no-data-row {
+  height: 100px;
+  text-align: center;
+  font-style: italic;
+  color: #999;
+}
+
+/* Responsividad básica */
+@media (max-width: 768px) {
+  .mat-column-id {
+    display: none; /* Oculta ID en móviles para dar espacio al nombre */
+  }
+}

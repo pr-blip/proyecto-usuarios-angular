@@ -1,1 +1,71 @@
-<p>usuario-form works!</p>
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>
+    {{ data.isModificar ? 'edit' : data.usuario ? 'visibility' : 'person_add' }}
+  </mat-icon>
+  <span>
+    {{ data.isModificar ? 'Modificar Usuario' : data.usuario ? 'Detalle de Usuario' : 'Crear Usuario' }}
+  </span>
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="form" class="usuario-form">
+    
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id" readonly />
+      <mat-icon matSuffix>fingerprint</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre Completo</mat-label>
+      <input matInput formControlName="nombre" placeholder="" />
+      <mat-icon matSuffix>badge</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre de Usuario (Email)</mat-label>
+      <input matInput formControlName="username" placeholder="ejemplo@correo.com" />
+      <mat-icon matSuffix>alternate_email</mat-icon>
+      @if (form.get('username')?.hasError('email')) {
+        <mat-error>Debe ser un correo válido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width" *ngIf="!data.usuario || data.isModificar">
+      <mat-label>Contraseña</mat-label>
+      <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+      <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Rol del Sistema</mat-label>
+      <mat-select formControlName="role">
+        <mat-option value="admin">Administrador</mat-option>
+        <mat-option value="user">Usuario</mat-option>
+        <mat-option value="editor">Editor</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>admin_panel_settings</mat-icon>
+    </mat-form-field>
+
+    <div class="status-toggle">
+      <mat-slide-toggle formControlName="estado" color="primary">
+        Usuario Activo
+      </mat-slide-toggle>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    <mat-icon>close</mat-icon> Cancelar
+  </button>
+  @if (!data.usuario || data.isModificar) {
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="guardar()">
+      <mat-icon>{{ data.isModificar ? 'save' : 'add' }}</mat-icon>
+      {{ data.isModificar ? 'Guardar Cambios' : 'Crear Usuario' }}
+    </button>
+  }
+</mat-dialog-actions>

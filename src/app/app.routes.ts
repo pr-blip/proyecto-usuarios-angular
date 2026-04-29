@@ -23,7 +23,7 @@ export const routes: Routes = [
   {
     path: 'listaUsuarios',
     loadComponent: ()=>
-      import('./pages/usuarios/lista-usuario/lista-usuario').then((m)=>m.ListaUsuario)
+      import('./pages/usuarios/lista-usuario/lista-usuario').then(m=>m.ListaUsuario)
   },
   
   {
