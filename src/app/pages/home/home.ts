@@ -22,8 +22,9 @@ export class Home {
   opened: boolean = true;
 
   menuItems = [
-    { icon: 'home', label: 'Incio', route: '/dashboard' },
+    { icon: 'home', label: 'Inicio', route: '/dashboard' },
     { icon: 'category', label: 'Categoria', route: '/listaCategorias' },
+    { icon: 'people', label: 'Usuario', route:'/listaUsuarios'}
   ];
 
   toggleMenu(): void {

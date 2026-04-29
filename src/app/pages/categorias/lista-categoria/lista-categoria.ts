@@ -22,6 +22,7 @@ export class ListaCategoria implements OnInit, AfterViewInit {
 
   private toastr = inject(ToastrService);
 
+
   displayedColumns: string[] = ['id', 'nombre', 'acciones'];
   // dataSource!: MatTableDataSource<Categoria>;
   dataSource = new MatTableDataSource<Categoria>([]);

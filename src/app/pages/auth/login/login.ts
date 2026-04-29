@@ -26,6 +26,7 @@ export class Login {
 
   login(): void {
     if (this.loginForm.valid) {
+      console.log('Datos enviados:', this.loginForm.value);
       this.authService.login(this.loginForm.value as LoginModel).subscribe({
         next: (resp) => {
           this.authService.saveSession(resp);
@@ -33,7 +34,7 @@ export class Login {
           this.router.navigate(['/dashboard'], { replaceUrl: true });
         },
         error: (error) => {
-          console.log('Error', error);
+          console.warn('Formulario inválido:', this.loginForm.errors);
         },
       });
     }

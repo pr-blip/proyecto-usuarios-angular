@@ -9,13 +9,14 @@ import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(withFetch()),
-    provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    provideHttpClient(withFetch()),
     provideClientHydration(withEventReplay()),
+    provideBrowserGlobalErrorListeners(),
+    
+    
 
     provideAnimations(),
-
     provideToastr({
       positionClass: 'toast-top-right',
       timeOut: 3000,

@@ -21,7 +21,7 @@ export const checkJWT = (req: Request, res: Response, next: NextFunction) => {
 
     // Crear un nuevo token con tiempo de expiración renovado
     const refreshToken = jwt.sign({ userId: decoded.userId }, config.jwtSecret, {
-      expiresIn: '3m',
+      expiresIn: '1h',
     });
 
     // Enviar el nuevo token en el encabezado de la respuesta
